@@ -1,6 +1,7 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
 import { Activity } from "./entities/Activity";
+import { Goal } from "./entities/Goal";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -17,7 +18,7 @@ export const AppDataSource = new DataSource({
     },
     synchronize: true, // Only for development
     logging: false,
-    entities: [Activity],
+    entities: [Activity, Goal],
     migrations: [],
     subscribers: [],
 });

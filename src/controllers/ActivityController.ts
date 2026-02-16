@@ -10,7 +10,11 @@ export class ActivityController {
 
     static async getActivities(req: Request, res: Response) {
         try {
-            const { startDate, endDate } = req.query;
+            const { startDate, endDate, page = 1, limit = 10 } = req.query;
+            const p = parseInt(page as string);
+            const l = parseInt(limit as string);
+            const skip = (p - 1) * l;
+
             let where: any = {};
 
             if (startDate && endDate) {
@@ -21,12 +25,20 @@ export class ActivityController {
                 where.startDate = LessThanOrEqual(new Date(endDate as string));
             }
 
-            const activities = await ActivityController.getRepository().find({
+            const [activities, total] = await ActivityController.getRepository().findAndCount({
                 where,
                 order: { startDate: "DESC" },
+                skip,
+                take: l,
             });
 
-            res.json(activities);
+            res.json({
+                data: activities,
+                total,
+                page: p,
+                limit: l,
+                totalPages: Math.ceil(total / l),
+            });
         } catch (error) {
             console.error("Error in getActivities:", error);
             res.status(500).json({ message: "Error fetching activities", error });
