@@ -1,0 +1,1 @@
+{"version":3,"file":"ActivityController.d.ts","sourceRoot":"","sources":["../../src/controllers/ActivityController.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAK5C,qBAAa,kBAAkB;IAC3B,OAAO,CAAC,MAAM,CAAC,kBAAkB,CAAyC;WAE7D,aAAa,CAAC,GAAG,EAAE,OAAO,EAAE,GAAG,EAAE,QAAQ;WAwBzC,UAAU,CAAC,GAAG,EAAE,OAAO,EAAE,GAAG,EAAE,QAAQ;CAwBtD"}
