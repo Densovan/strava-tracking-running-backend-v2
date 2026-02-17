@@ -10,7 +10,7 @@ export class StravaService {
     private static clientSecret = process.env.STRAVA_CLIENT_SECRET;
 
     static getAuthUrl(redirectUri: string) {
-        return `https://www.strava.com/oauth/authorize?client_id=${this.clientId}&redirect_uri=${redirectUri}&response_type=code&scope=activity:read_all`;
+        return `https://www.strava.com/oauth/authorize?client_id=${this.clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=activity:read_all`;
     }
 
     static async exchangeToken(code: string) {

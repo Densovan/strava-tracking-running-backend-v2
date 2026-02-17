@@ -7,6 +7,7 @@ import { Activity } from "../entities/Activity";
 export class AuthController {
     static async login(req: Request, res: Response) {
         const redirectUri = process.env.STRAVA_REDIRECT_URI || `${req.protocol}://${req.get("host")}/api/auth/callback`;
+        console.log("OAuth Redirect URI being sent to Strava:", redirectUri);
         const authUrl = StravaService.getAuthUrl(redirectUri);
         res.redirect(authUrl);
     }
@@ -26,7 +27,8 @@ export class AuthController {
 
             // Redirect back to frontend
             console.log("Redirecting to frontend...");
-            res.redirect("http://localhost:5173/"); // Frontend URL
+            const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173/";
+            res.redirect(frontendUrl);
         } catch (error) {
             res.status(500).json({ message: "Auth callback error", error });
         }
